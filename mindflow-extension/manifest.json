@@ -1,9 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "MindFlow Companion",
-  "version": "1.2.2",
-  "description": "Il grafo di memoria dei tuoi contenuti: un click, il motore divide chat e pagine web in capitoli semantici e comprime ogni capitolo in un checkpoint. Accanto a ChatGPT, Claude, Gemini e su QUALSIASI pagina di testo (wiki, articoli, documentazione).",
-  "permissions": ["storage", "clipboardWrite", "scripting"],
+  "name": "MindFlow — Personal Dataset Pilot 03",
+  "version": "1.2.2.2",
+  "description": "Pilot locale separato per dataset personali e memoria AI.",
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "scripting"
+  ],
   "host_permissions": [
     "http://localhost/*",
     "http://127.0.0.1/*",
@@ -36,16 +40,32 @@
   },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["adapters.js", "content.js"],
-      "css": ["content.css"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "adapters.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
       "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["panel.html", "panel.css", "panel.js", "net-capture.js"],
-      "matches": ["http://*/*", "https://*/*"]
+      "resources": [
+        "panel.html",
+        "panel.css",
+        "panel.js",
+        "net-capture.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
     }
   ],
   "icons": {

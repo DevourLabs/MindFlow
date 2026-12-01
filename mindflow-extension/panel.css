@@ -1249,3 +1249,7 @@ body {
 .mf-reload-btn:active {
   transform: translateY(0);
 }
+
+/* Internal dataset pilot */
+.mf-ds{flex:none;padding:8px 10px;display:grid;gap:5px;border-bottom:1px solid currentColor}.mf-ds-tools{display:flex;gap:4px;flex-wrap:wrap}.mf-ds-tools button{flex:1;font-size:11px}.mf-ds small{font-size:11px;overflow-wrap:anywhere}.mf-ds textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;font:inherit;color:inherit;background:transparent}.mf-ds label{font-size:11px;display:block;margin:4px 0}.mf-ds [hidden]{display:none!important}
+.mf-pilot-controls{display:flex;justify-content:space-between;align-items:center;gap:6px}.mf-pilot-controls label{display:flex;align-items:center;gap:4px}.mf-pilot-controls select{font:inherit;color:inherit;background:inherit}

@@ -43,6 +43,25 @@
         </button>
       </div>
     </header>
+    <section class="mf-ds" aria-label="Dataset personale">
+      <div class="mf-pilot-controls"><label><input id="mf-auto" type="checkbox" checked> Aggiornamento automatico</label><select id="mf-language" aria-label="Language"><option value="it">IT</option><option value="en">EN</option></select></div>
+      <button id="mf-ds-save" type="button" class="mf-btn mf-btn-primary">Salva nel dataset</button>
+      <div class="mf-ds-tools">
+        <button id="mf-ds-export" type="button" class="mf-btn mf-btn-ghost">Esporta JSONL</button>
+        <button id="mf-ds-clear" type="button" class="mf-btn mf-btn-ghost">Svuota dataset</button>
+      </div>
+      <div id="mf-ds-preview" hidden>
+        <label for="mf-ds-text">Ultima domanda e risposta — verifica il testo</label>
+        <textarea id="mf-ds-text" readonly rows="5"></textarea>
+        <label for="mf-ds-summary">Riassunto personale (facoltativo)</label>
+        <textarea id="mf-ds-summary" rows="2"></textarea>
+        <div class="mf-ds-tools">
+          <button id="mf-ds-confirm" type="button" class="mf-btn mf-btn-primary">Conferma risposta completa</button>
+          <button id="mf-ds-cancel" type="button" class="mf-btn">Annulla</button>
+        </div>
+      </div>
+      <small id="mf-ds-status" role="status" aria-live="polite">Archivio personale locale</small>
+    </section>
 
     <div id="mf-sess-menu" class="mf-sess-menu mf-hidden" role="menu" aria-label="Sessioni e chatbot">
       <div id="mf-sess-list" class="mf-sess-list"></div>
@@ -200,6 +219,8 @@
 
     <script src="adapters.js"></script>
     <script src="engine-client.js"></script>
+    <script src="dataset.js"></script>
     <script src="panel.js"></script>
+    <script src="i18n.js"></script>
   </body>
 </html>

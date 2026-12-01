@@ -1711,7 +1711,8 @@
    *    agganciata al checkpoint attivo (mappa + compressione);
    *  - coda corta: un checkpoint singolo, come prima.
    */
-  async function createCheckpoint() {
+  async function createCheckpoint(opts) {
+    var automatic=!!(opts&&opts.mfAutomatic);
     if (busy || importRunning || collectPending) {
       // v1.1.2: prima il ritorno era MUTO e durante la mappa nessun flag era
       // attivo — un secondo clic avviava una pipeline in concorrenza che
@@ -1737,7 +1738,7 @@
       return { role: m.role, text: m.text };
     });
 
-    if (!s.imported && tail.length < 2 && HAS_RUNTIME && window.parent && window.parent !== window) {
+    if (!s.imported && (covered === 0 || tail.length < 2) && HAS_RUNTIME && window.parent && window.parent !== window) {
       // Raccolta VERA al click, con il dialog aperto: il progresso dello
       // scorrimento è visibile e il resoconto arriva dentro il dialog.
       openImport();
@@ -1752,7 +1753,7 @@
     tail.forEach(function (m) {
       if (m.role === "assistant") tailAssistants++;
     });
-    if (HAS_RUNTIME && tail.length >= 5 && tailAssistants >= 2) {
+    if (!automatic && HAS_RUNTIME && tail.length >= 5 && tailAssistants >= 2) {
       await buildChapterChain(s, tail, {
         fromNodeId: s.activeNodeId,
         suffix: " · coda della chat",
@@ -1767,6 +1768,7 @@
     try {
       if (HAS_RUNTIME) {
         await refreshSettings();
+        if(automatic && (!mfLocalEngine()||!mfAutoOpen||!$("mf-auto").checked))return;
         phaseTickerStart(
           "Compressione via " + settings.engine.kind + (settings.engine.model ? " (" + settings.engine.model + ")" : "") + "…"
         );
@@ -1815,7 +1817,8 @@
       msgIndex: Math.max(covered, segSource.length),
     });
     s.activeNodeId = id;
-    s.title = info && info.title ? info.title : s.title;
+    s.title = info && pageSessionKey()===s.key && info.title ? info.title : s.title;
+    mfRememberBaseline(s,segSource);
     s.updatedAt = Date.now();
     selectedNodeId = id;
     saveSessions();
@@ -2598,12 +2601,46 @@
         "La pagina non ha risposto alla raccolta: il pannello è collegato a una versione precedente dell'estensione — ricarica la pagina della chat e riprova.",
         "error"
       );
-    }, 60000);
+    }, 180000);
   }
 
   // ---------------------------------------------------------------------------
   // Eventi
   // ---------------------------------------------------------------------------
+
+/* Conservative incremental auto-checkpoint, only after first manual graph. */
+function mfAutoEligible(x){
+  if(!x.enabled||!x.local||!x.ready||x.busy||!x.live||!x.activeLeaf||x.count>=400||x.covered<1)return false;
+  const t=x.tail;if(!Array.isArray(t)||t.length<4||t.length>8||t[0].role!=='user'||t[t.length-1].role!=='assistant')return false;
+  if(t.filter(m=>m.role==='assistant').length<2)return false;
+  return t.reduce((n,m)=>n+(typeof m.text==='string'?m.text.length:0),0)<=12000;
+}
+
+  var mfAutoTimer=null, mfAutoSeen=null, mfAutoAttempt=null, mfAutoOpen=false, mfAutoInitialized=false, mfAutoBaseline=null;
+  function mfRememberBaseline(s,source){if(s&&info&&s.key===pageSessionKey())mfAutoBaseline={key:s.key,messages:source.slice()};}
+  function mfLocalEngine(){
+    try { var u=new URL(settings.engine.baseUrl); return ["ollama","openai-compat"].includes(settings.engine.kind) && ["localhost","127.0.0.1","[::1]"].includes(u.hostname) && ["http:","https:"].includes(u.protocol); } catch(e){return false;}
+  }
+  function mfAutoTick(){
+    clearTimeout(mfAutoTimer);
+    if(!mfAutoInitialized||!mfAutoOpen||!info||!$("mf-auto").checked)return;
+    var snap=JSON.stringify([info.host,info.convKey,messages]);
+    mfAutoSeen=snap;
+    mfAutoTimer=setTimeout(async function(){
+      if(!mfAutoOpen||!$("mf-auto").checked||mfAutoSeen!==snap||mfAutoAttempt===snap||document.hidden||!HAS_RUNTIME||!navigator.locks)return;
+      try { await navigator.locks.request("mf-auto-checkpoint",{ifAvailable:true},async function(lock){
+        if(!lock||!mfAutoOpen||mfAutoSeen!==snap)return;
+        await refreshSettings();
+        var s=currentSession(), a=s&&nodeById(s.activeNodeId), covered=a?a.msgIndex:0;
+        if(!s||!a||!mfAutoBaseline||mfAutoBaseline.key!==s.key||mfAutoBaseline.messages.length<covered||JSON.stringify(mfAutoBaseline.messages.slice(0,covered))!==JSON.stringify(messages.slice(0,covered))||!mfAutoEligible({enabled:$("mf-auto").checked,local:mfLocalEngine(),ready:!runtimeBroken&&elDot.classList.contains("mf-ok"),busy:busy||importRunning||collectPending,live:!s.imported&&!viewOverride&&["chatgpt","claude","gemini","glmchat"].includes(info.host),activeLeaf:!s.nodes.some(n=>n.parentId===a.id),count:messages.length,covered:covered,tail:messages.slice(covered)}))return;
+        if(mfAutoSeen!==snap||!mfAutoOpen)return;
+        // Single small checkpoint; never map multiple chapters automatically.
+        mfAutoAttempt=snap;
+        await createCheckpoint({mfAutomatic:true});
+      }); } catch(e){setStatus("Auto-checkpoint: "+e.message,"error");}
+    },20000);
+  }
+  $("mf-auto").addEventListener("change",function(){storageSet({"mf.pilot.auto":$("mf-auto").checked});mfAutoTick();});
 
   elBtnCp.addEventListener("click", createCheckpoint);
   elBtnCompile.addEventListener("click", doCompile);
@@ -2856,6 +2893,7 @@
       window.parent.postMessage({ type: "mindflow:close" }, "*");
     }
   });
+  if (globalThis.MindFlowDataset) globalThis.MindFlowDataset.init(function () { return { info: info, messages: messages }; });
   $("mf-btn-settings").addEventListener("click", function () {
     if (HAS_RUNTIME) {
       chromeSend({ type: "mindflow:open-options" });
@@ -2870,7 +2908,9 @@
     // sito) non deve poter inviare messaggi MindFlow.
     if (window.parent && window.parent !== window && event.source !== window.parent) return;
     var d = event.data || {};
+    if(d.type === "mindflow:pilot-panel-closed"){mfAutoOpen=false;clearTimeout(mfAutoTimer);return;}
     if (d.type === "mindflow:messages" && d.info) {
+      mfAutoOpen=true;
       var changedConv =
         !info || info.host !== d.info.host || info.convKey !== d.info.convKey;
       info = d.info;
@@ -2882,6 +2922,7 @@
         elPayload.textContent = "";
       }
       renderAll();
+      mfAutoTick();
       if (changedConv) {
         var cap =
           d.stats && typeof d.stats.dom === "number"
@@ -2906,6 +2947,7 @@
         collectGuard = null;
       }
       collectPending = false; // la raccolta è finita: la guardia si apre
+      if(d.collectionResult && !d.collectionResult.complete){importProgress(false);if(importCancel){importCancel=false;return;}showImportError("Raccolta parziale / Partial collection: "+d.collectionResult.reason+". Riprova / Retry.");return;}
       info = d.info;
       messages = Array.isArray(d.messages) ? d.messages : [];
       var isPage = info && info.host === "page";
@@ -2943,10 +2985,11 @@
       setProgress(0, 0, report);
       var s = currentSession();
       if (!s) return;
-      buildChapterChain(s, messages.slice(), {
+      var mfCollectedSnapshot=messages.slice();
+      buildChapterChain(s, mfCollectedSnapshot, {
         suffix: " · raccolti dalla pagina",
         showProgress: true,
-      });
+      }).then(function(ok){if(ok)mfRememberBaseline(s,mfCollectedSnapshot);});
     } else if (d.type === "mindflow:inject-result") {
       lastInjectEcho = Date.now();
       setStatus(
@@ -2963,7 +3006,8 @@
   // ---------------------------------------------------------------------------
 
   (async function init() {
-    var stored = await storageGet(["mf.settings", "mf.sessions"]);
+    var stored = await storageGet(["mf.settings", "mf.sessions", "mf.pilot.auto"]);
+    $("mf-auto").checked=stored["mf.pilot.auto"]!==false;mfAutoInitialized=true;
     settings = mergeSettings(stored["mf.settings"]);
     sessions = stored["mf.sessions"] && typeof stored["mf.sessions"] === "object" ? stored["mf.sessions"] : {};
 

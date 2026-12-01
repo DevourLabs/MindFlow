@@ -318,7 +318,7 @@
   // soltanto per il contatore sulla pillola: non costruisce più nulla da sola.
 
   function currentSignature(msgs, info) {
-    var last = msgs.length ? msgs[msgs.length - 1].text.slice(-140) : "";
+    var last = msgs.length ? msgs[msgs.length - 1].text : "";
     return info.convKey + "|" + msgs.length + "|" + last + "|" + info.title;
   }
 
@@ -529,6 +529,8 @@
     if (isOpen) {
       pushMessages(true);
       updateBadge(mergedMessages());
+    } else {
+      try {iframe.contentWindow.postMessage({type:"mindflow:pilot-panel-closed"},"*");} catch(e){}
     }
   }
 
@@ -614,7 +616,7 @@
 
   /** Consegna comune del risultato della raccolta al pannello: badge + resoconto.
    *  Prima la consegna viveva solo nel ramo chat: le pagine non ne beneficiavano. */
-  function deliverCollected(msgs) {
+  function deliverCollected(msgs,result) {
     try {
       updateBadge(msgs);
       // Il risultato viene SEMPRE consegnato al pannello, anche parziale:
@@ -624,6 +626,7 @@
         iframe.contentWindow.postMessage(
           {
             type: "mindflow:messages-collected",
+            collectionResult: result,
             info: convInfo(),
             messages: msgs.map(function (m) {
               return { role: m.role, text: m.text };
@@ -640,11 +643,37 @@
     }
   }
 
+/* Scroll collector: geometric stop condition, not DOM message count. */
+async function mfScanChat(io) {
+  const deadline=io.now()+150000;
+  let stable=0, previous=null, reachedTop=false;
+  for(let i=0;i<30 && io.now()<deadline && !io.cancelled();i++){
+    io.move(0); await io.sleep(450); io.capture();
+    const p=io.position(); const key=p.top+'|'+p.max+'|'+p.signature;
+    stable=p.top<=3 && key===previous?stable+1:0; previous=key;
+    if(stable>=3){reachedTop=true;break;}
+  }
+  if(!reachedTop)return {complete:false,reason:io.cancelled()?'cancelled':'top not stable'};
+  stable=0;previous=null;let stalled=0,priorTop=-1;
+  for(let i=0;i<400 && io.now()<deadline && !io.cancelled();i++){
+    io.capture();const p=io.position();const key=p.top+'|'+p.max+'|'+p.signature;
+    const bottom=p.max-p.top<=3;
+    stable=bottom && key===previous?stable+1:0;previous=key;
+    if(stable>=4)return {complete:true,reason:'bottom stable'};
+    stalled=!bottom && Math.abs(p.top-priorTop)<2?stalled+1:0;priorTop=p.top;
+    if(stalled>=8)return {complete:false,reason:'scroll blocked'};
+    io.move(Math.min(p.max,p.top+Math.max(1,Math.floor(p.height*.65))));
+    await io.sleep(bottom?750:350);
+  }
+  return {complete:false,reason:io.cancelled()?'cancelled':'scan limit'};
+}
+
   async function collectAll() {
     if (collecting) return;
     collecting = true;
     collectCanceled = false; // un nuovo avvio riparte pulito
     var acc = [];
+    var collectResult={complete:true,reason:"page"};
     try {
       if (genericMode) {
         // PAGINA: niente scroll né virtualizzazione — il reader generico
@@ -655,56 +684,32 @@
       } else {
         var els = A.messageElements(host, document);
         var container = findScrollHost(els.length ? els[els.length - 1].el : document.body);
-        // Torna in cima: serve per i siti che virtualizzano la conversazione.
-        if (container === document.scrollingElement || container === document.documentElement) {
-          window.scrollTo(0, 0);
-        } else {
-          container.scrollTop = 0;
-        }
-        await sleep(350);
-
-        var lastCount = -1;
-        var stable = 0;
-        for (var i = 0; i < 80; i++) {
-          // v1.1.4: l'utente ha premuto «Annulla» nel pannello: lo scorrimento
-          // si ferma SUBITO (non al giro successivo) e si consegna il parziale,
-          // che il pannello scarta quando il dialogo è stato annullato.
-          if (collectCanceled) break;
-          try {
-            var domMsgs = A.extractMessages(host, document);
-            acc = weave(acc, domMsgs);
-            if (domMsgs.length === lastCount) {
-              stable++;
-              if (stable >= 3) break;
-            } else {
-              stable = 0;
-              lastCount = domMsgs.length;
-            }
-          } catch (_loop) {
-            /* finestra DOM in transizione: il prossimo giro riprende */
-          }
-          scrollStep(container);
-          // v1.1.2: 300 ms per finestra (prima 380): i siti virtualizzati
-          // renderizzano in ~100 ms, il margine resta ampio — su una chat
-          // lunga la raccolta guadagna ~1/4 del tempo.
-          await sleep(300);
-        }
+        var startKey=convInfo().convKey;
+        var result=await mfScanChat({
+          now:()=>Date.now(), sleep:sleep,
+          cancelled:()=>collectCanceled||convInfo().convKey!==startKey,
+          move:y=>{container.scrollTop=y;},
+          capture:()=>{acc=weave(acc,A.extractMessages(host,document));},
+          position:()=>{var d=A.extractMessages(host,document);return {top:container.scrollTop,max:Math.max(0,container.scrollHeight-container.clientHeight),height:container.clientHeight,signature:JSON.stringify(d.map(m=>[m.role,m.text]))};}
+        });
+        if(convInfo().convKey!==startKey){acc=[];collectResult={complete:false,reason:"conversation changed"};return;}
+        collectResult=result;
         acc = weave(acc, net.stream);
         acc = weave(acc, A.extractMessages(host, document));
+        if(acc.length>REGISTRY_CAP)collectResult={complete:false,reason:"registry limit"};
       }
     } catch (_err) {
-      /* errore a metà raccolta: consegna comunque quanto già visto */
+      collectResult={complete:false,reason:"collection error"};
     } finally {
       try {
         if (genericMode) {
           lastStats = { dom: pageInfo.sections.length, net: 0, total: acc.length };
         } else {
           if (acc.length > REGISTRY_CAP) acc = acc.slice(-REGISTRY_CAP);
-          registry = acc;
-          registryKey = convInfo().convKey;
+          if(collectResult.complete) { registry = acc; registryKey = convInfo().convKey; }
           lastStats = { dom: lastStats.dom, net: net.stream.length, total: acc.length };
         }
-        deliverCollected(acc);
+        deliverCollected(acc,collectResult);
       } catch (_e3) {
         /* consegna rinviata al poll regolare */
       }

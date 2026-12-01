@@ -398,3 +398,9 @@ senza toccare prompt, modello dati, storage, service worker, selettori.
   corto, compressioni parallele, progress con secondi trascorsi.
 - Scorrimento più svelto (v1.1.2) → se un sito virtualizzato "mangia" messaggi,
   riportare 380 ms in content.js (`collectAll`) — intervento di una riga.
+
+
+---
+
+## Candidate v1.3 — 1 December 2026 (PARTIAL)
+See [Pilot 03 checkpoint](PILOT03-CHECKPOINT.md). This branch contains the candidate source; the stable v1.2.2 remains unchanged on main. No merge or release authorized.
