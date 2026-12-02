@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "MindFlow Dataset — Preview",
+  "version": "0.1.0",
+  "description": "Esporta coppie domanda-risposta da ChatGPT in JSONL, solo su richiesta.",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_popup": "popup.html", "default_icon": "icon.png" }
+}
