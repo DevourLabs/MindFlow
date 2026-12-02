@@ -238,7 +238,7 @@
           : e.kind === "openai-compat"
             ? e.keys.compat
             : "";
-    return { kind: e.kind, baseUrl: e.baseUrl, model: e.model, apiKey: apiKey };
+    return { kind: e.kind, baseUrl: e.baseUrl, model: e.model, apiKey: apiKey, outputLanguage: document.documentElement.lang === "en" ? "en" : "it" };
   }
 
   // ---------------------------------------------------------------------------

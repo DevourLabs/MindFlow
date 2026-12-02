@@ -1,0 +1,45 @@
+name: MindFlow v1.3.0 release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-mindflow-v1.3.0.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mindflow-release-v1-3-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate v1.3.0 and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node -p "require('./mindflow-extension/manifest.json').version")" = 1.3.0
+          for f in mindflow-extension/*.js; do node --check "$f"; done
+          node scripts/test-pilot03-dataset.cjs
+          node scripts/test-pilot03-upgrade.cjs
+          node scripts/test-v1.3-language.cjs
+          bash scripts/build-extension.sh
+          unzip -t download/mindflow-extension-v1.3.0.zip
+          for f in manifest.json dataset.js i18n.js panel.js engine-client.js; do
+            unzip -Z1 download/mindflow-extension-v1.3.0.zip | grep -Fx "$f"
+          done
+      - name: Publish once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.3.0 >/dev/null 2>&1; then
+            echo "v1.3.0 already exists; refusing to replace it."
+            exit 0
+          fi
+          gh release create v1.3.0 download/mindflow-extension-v1.3.0.zip --target "$GITHUB_SHA" --title "MindFlow 1.3.0 — Personal AI Memory & Dataset" --notes-file docs/RELEASE-v1.3.0.md

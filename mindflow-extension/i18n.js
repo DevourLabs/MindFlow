@@ -124,18 +124,103 @@
   "Le chiavi restano nel": "Keys are stored in",
   "chrome.storage locale": "local chrome.storage",
   "del tuo browser: non lasciano mai il computer, tranne verso il provider che scegli. MindFlow non ha alcun server.": "in your browser; they are only sent to the provider you choose. MindFlow has no server.",
-  "«Rileva automaticamente» prova Ollama, LM Studio, llama.cpp, vLLM, Jan, KoboldCpp, GPT4All e text-generation-webui sulle porte predefinite e compila i campi per te. «Prova riassunto» chiede al motore di comprimere un segmento d'esempio: è la verifica END-TO-END che il checkpoint verrà generato dal modello configurato.": "Auto-detect checks Ollama, LM Studio, llama.cpp, vLLM, Jan, KoboldCpp, GPT4All and text-generation-webui on their usual ports and fills the fields. Test summary runs an end-to-end checkpoint using the configured model."
+  "«Rileva automaticamente» prova Ollama, LM Studio, llama.cpp, vLLM, Jan, KoboldCpp, GPT4All e text-generation-webui sulle porte predefinite e compila i campi per te. «Prova riassunto» chiede al motore di comprimere un segmento d'esempio: è la verifica END-TO-END che il checkpoint verrà generato dal modello configurato.": "Auto-detect checks Ollama, LM Studio, llama.cpp, vLLM, Jan, KoboldCpp, GPT4All and text-generation-webui on their usual ports and fills the fields. Test summary runs an end-to-end checkpoint using the configured model.",
+  "Lettura del contenuto della pagina…": "Reading page content…",
+  "Il motore legge la conversazione e disegna i capitoli…": "The engine is reading the conversation and planning chapters…",
+  "Capitoli per scambio (mappa non riuscita)…": "Using chapters by exchange (semantic mapping failed)…",
+  "Ancora in attesa del motore (il primo caricamento del modello in RAM può metterci più di un minuto)…": "Waiting for the engine (the initial model load may take more than a minute)…",
+  "Costruzione annullata: i checkpoint già creati restano nel grafo.": "Build cancelled: existing checkpoints remain in the graph.",
+  "Nessun nuovo messaggio da comprimere dopo l'ultimo checkpoint.": "No new messages to compress after the last checkpoint.",
+  "Nessuna chat collegata: apri il pannello da una chat supportata.": "No chat connected: open the panel in a supported AI chat.",
+  "Nessun contenuto sufficiente da comprimere.": "Not enough content to compress.",
+  "Compila prima il contesto.": "Compile context first.",
+  "Contesto copiato negli appunti.": "Context copied to clipboard.",
+  "Copia non riuscita: selezionalo dal box.": "Copy failed: select the text from the box.",
+  "Iniezione nel prompt richiesta…": "Context insertion requested…",
+  "Il sito non ha confermato l'iniezione: usa “Copia” e incolla a mano.": "The site did not confirm insertion: use Copy and paste manually.",
+  "Contesto iniettato nel prompt: rileggi e premi invio quando vuoi.": "Context inserted into the prompt: review it and send when ready.",
+  "Iniezione rifiutata dal sito: usa “Copia” e incolla a mano.": "Insertion rejected by the site: use Copy and paste manually.",
+  "Secondo clic per confermare l'azzeramento della memoria.": "Click again to confirm clearing this chat memory.",
+  "Grafo importato eliminato.": "Imported graph deleted.",
+  "Memoria di questa chat azzerata.": "Chat memory cleared.",
+  "Raccolta annullata: nessun grafo costruito.": "Collection cancelled: no graph built.",
+  "Importazione annullata.": "Import cancelled.",
+  "Annullamento richiesto: la catena si fermerà al capitolo in corso; i checkpoint già creati restano nel grafo.": "Cancellation requested: processing stops after the current chapter; existing checkpoints remain.",
+  "Nessun messaggio riconosciuto: controlla il testo o il file.": "No messages recognized: check the text or file.",
+  "Nessun turno riconosciuto nel testo incollato.": "No conversation turns recognized in pasted text.",
+  "Nessun messaggio riconosciuto nel file.": "No messages recognized in file.",
+  "Lettura del file non riuscita.": "Could not read the file.",
+  "Ricarica della pagina richiesta…": "Page reload requested…",
+  "Errore sconosciuto.": "Unknown error.",
+  "Evidenzio in chat il messaggio di apertura del capitolo.": "Highlighting the chapter's opening message in the chat.",
+  "Leggo la chat in silenzio.": "Reading the chat.",
+  "Leggo la pagina in silenzio.": "Reading the page.",
+  "La raccolta della pagina richiede l'estensione installata: usa “Incolla testo”.": "Page collection requires the installed extension: use Paste text.",
+  "Il salto al messaggio funziona dentro la chat (estensione attiva).": "Jump to message works within the active chat extension.",
+  "L'iniezione funziona dentro la chat (estensione attiva).": "Insertion works within the active chat extension.",
+  "Tornato alla chat collegata.": "Returned to the connected chat.",
+  "Chatbot aperto in una nuova scheda: il pannello lo seguirà appena la chat è pronta.": "Chatbot opened in a new tab; the panel follows it when ready.",
+  "La diagnostica richiede l'estensione installata su una chat reale.": "Diagnostics require the extension in a real chat.",
+  "Diagnostica copiata negli appunti: incollala in chat per far correggere i selettori.": "Diagnostics copied: paste into a chat to troubleshoot selectors.",
+  "Diagnostica pronta: copiala dal riquadro qui sopra.": "Diagnostics ready: copy them from the box above.",
+  "Apri una chat AI supportata.": "Open a supported AI chat.",
+  "Nessuna coppia completa disponibile. Attendi la risposta.": "No complete pair available. Wait for the response.",
+  "Possibili dati sensibili: salvataggio bloccato.": "Possible sensitive data: save blocked.",
+  "Possibili dati sensibili nel riassunto.": "Possible sensitive data in the summary.",
+  "La chat o la risposta è cambiata. Riapri l’anteprima.": "The chat or response changed. Open the preview again.",
+  "Disponibile solo nell’estensione installata.": "Available only in the installed extension.",
+  "Pagina orfana: premi F5 e riprova.": "Extension context unavailable: reload and try again.",
+  "Ancora in attesa del modello (la prima generazione carica il modello in RAM: pazienta)…": "Waiting for the model (the first generation loads it into RAM)…",
+  "Hai una chat lunga del passato? Usa": "Have a long previous chat? Use",
+  "(pagina, testo o file) per costruire il grafo da subito.": "(page, text or file) to build the graph immediately.",
+  "Prova con “Incolla testo”": "Try Paste text",
+  "Azzera la memoria di questa chat": "Clear this chat memory",
+  "Azzera memoria di questa chat": "Clear this chat memory"
 };
  const rev=Object.fromEntries(Object.entries(map).map(([k,v])=>[v,k]));
  const panel=!!document.getElementById("mf-language")&&!!document.getElementById("mf-ds-save");
  const options=!!document.getElementById("opt-kind");
  const popup=!!document.getElementById("pp-btn-settings");
  if(!panel&&!options&&!popup)return;
- const selector=panel?".mf-ds, .mf-actions, .mf-secondary, .mf-stats, .mf-legend, .mf-head-actions, .mf-d-actions, .mf-import-head, .mf-import-grid, .mf-sess-open p, #mf-empty-build, #mf-empty-import, #mf-graph-empty p, #mf-ds-status, #mf-engine-label, #mf-status, #mf-i-title, .mf-i-note":options?"main, head title":".pp-block, .pp-actions, .pp-foot";
+ const selector=panel?".mf-ds, .mf-actions, .mf-secondary, .mf-stats, .mf-legend, .mf-head-actions, .mf-d-actions, .mf-import-head, .mf-import-grid, .mf-sess-open p, #mf-empty-build, #mf-empty-import, #mf-graph-empty p, #mf-ds-status, #mf-engine-label, #mf-status, #mf-i-title, .mf-i-note, #mf-i-log, #mf-i-error-text, .mf-import-sub, .mf-i-paste-box, .mf-empty-hint":options?"main, head title":".pp-block, .pp-actions, .pp-foot";
  const sel=document.getElementById("mf-language");
  let lang="it",queued=false;
  const norm=s=>s.trim().replace(/\s+/g," ");
- function translated(s,dict){const key=norm(s);return dict[key]?s.replace(s.trim(),dict[key]):s;}
+ function translated(s,dict){
+   const key=norm(s);
+   if(Object.prototype.hasOwnProperty.call(dict,key))return s.replace(s.trim(),dict[key]);
+   // Only extension-owned status/progress text uses these dynamic templates.
+   if(lang!=="en")return s;
+   const elapsed=key.match(/^(.*?) · (\d+(?: min \d+)? s)$/);
+   if(elapsed){const inner=translated(elapsed[1],dict);if(inner!==elapsed[1])return s.replace(s.trim(),inner+" · "+elapsed[2]);}
+   const rules=[
+    [/^Compressione via (.+)$/,"Compressing with $1"],
+    [/^Verifica del motore \((.+)$/,"Checking engine ($1"],
+    [/^Mappa dei capitoli via (.+)$/,"Planning chapters with $1"],
+    [/^Il motore legge (\d+) messaggi e disegna i capitoli…$/,"The engine is reading $1 messages and planning chapters…"],
+    [/^Capitoli pronti: (.+)$/,"Chapters ready: $1"],
+    [/^Compressione capitoli: (.+?) pronti…$/,"Compressing chapters: $1 ready…"],
+    [/^(\d+) capitoli dalla mappa del motore: comprimo…$/,"Compressing $1 semantic chapters…"],
+    [/^(\d+) capitoli: comprimo…$/,"Compressing $1 chapters…"],
+    [/^Comprimo (\d+) capitoli…$/,"Compressing $1 chapters…"],
+    [/^Checkpoint creato: (.+)$/,"Checkpoint created: $1"],
+    [/^Checkpoint non creato — (.+)$/,"Checkpoint not created — $1"],
+    [/^Grafo non creato — motore non collegato: (.+)$/,"Graph not created — engine unavailable: $1"],
+    [/^Grafo pronto: (\d+) capitol[oi] da (\d+) messaggi(.*)$/,"Graph ready: $1 chapters from $2 messages$3"],
+    [/^Raccolti (\d+) messaggi: (\d+) tuoi, (\d+) dell'assistente\. Comprimo…$/,"Collected $1 messages: $2 user, $3 assistant. Compressing…"],
+    [/^Leggo la chat in silenzio\. Cattura: (.+)$/,"Reading chat. Capture: $1"],
+    [/^Leggo la pagina in silenzio\. Cattura: (.+)$/,"Reading page. Capture: $1"],
+    [/^Esportazione richiesta: (\d+) record\.$/,"Export requested: $1 records."],
+    [/^(\d+) record locali\.$/,"$1 local records."],
+    [/^Errore: (.+)$/,"Error: $1"],
+    [/^Riassunto di prova via (.+?)… collegamento DIRETTO al motore: la prima generazione può metterci un minuto \(caricamento del modello in RAM\)\.$/,"Test summary with $1… direct engine connection; initial model loading may take a minute."],
+    [/^RIASSUNTO OK dal modello (.+)$/,"MODEL SUMMARY OK $1"],
+    [/^Riassunto NON riuscito: (.+)$/,"Summary failed: $1"],
+    [/^Mappa semantica non riuscita con questo modello \((.+?)\): uso capitoli per scambio\.$/,"Semantic mapping failed with this model ($1): using chapters by exchange."]
+   ];
+   for(const [re,replacement] of rules){if(re.test(key))return s.replace(s.trim(),key.replace(re,replacement));}
+   return s;
+ }
  function translate(){
    queued=false;const dict=lang==="en"?map:rev;document.documentElement.lang=lang;
    document.querySelectorAll(selector).forEach(el=>{
@@ -145,7 +230,7 @@
    });
  }
  function schedule(){if(!queued){queued=true;queueMicrotask(translate);}}
- function set(v){lang=v==="en"?"en":"it";if(sel)sel.value=lang;schedule();}
+ function set(v){lang=v==="en"?"en":"it";document.documentElement.lang=lang;if(sel)sel.value=lang;schedule();}
  if(sel)sel.addEventListener("change",()=>{set(sel.value);if(typeof chrome!=="undefined"&&chrome.storage?.local)chrome.storage.local.set({"mf.pilot.lang":lang});});
  if(typeof chrome!=="undefined"&&chrome.storage?.local){
    chrome.storage.local.get("mf.pilot.lang",r=>set(r["mf.pilot.lang"]??(navigator.language?.toLowerCase().startsWith("it")?"it":"en")));

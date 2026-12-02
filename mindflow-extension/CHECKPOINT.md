@@ -408,3 +408,7 @@ See [Pilot 03 checkpoint](PILOT03-CHECKPOINT.md). This branch contains the candi
 
 ### v1.3.0 RC1 — 2 December 2026
 Candidate source only; see [Pilot 03 checkpoint](PILOT03-CHECKPOINT.md). Keep v1.2.2 on main until complete regression and real-browser acceptance. No release yet.
+
+
+### v1.3.0 — 2 December 2026
+CEO validated the RC1 browser experience and authorized main integration and publication; language fixes, packaging, bilingual notes and privacy update added. See [Pilot 03 checkpoint](PILOT03-CHECKPOINT.md) for limitations and release gate. Release availability is verified separately from source integration.

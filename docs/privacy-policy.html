@@ -31,12 +31,12 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="muted up">MindFlow Companion · DevourLabs · ultima aggiornamento: 24 novembre 2026</p>
+  <p class="muted up">MindFlow Companion · DevourLabs · ultimo aggiornamento: 2 dicembre 2026</p>
   <h1>Informativa privacy</h1>
   <p class="muted">Questa informativa descrive come l'estensione browser <b>MindFlow Companion</b> («MindFlow», «l'estensione») tratta le informazioni. In una frase: <b>l'estensione non raccoglie, non trasmette e non vende alcun dato personale</b>. Non c'è un server dell'autore, non ci sono analytics, non ci sono cookie di tracciamento.</p>
 
   <h2>1. Chi è il titolare</h2>
-  <p>DevourLabs (sviluppatore indipendente). Per ogni richiesta su questa informativa: apri una <a href="https://github.com/chiacchiosalvatore-hub/MindFlow/issues">issue pubblica sul repository</a> oppure segnala in privato dalla scheda Security del repository stesso.</p>
+  <p>DevourLabs (sviluppatore indipendente). Per ogni richiesta su questa informativa: apri una <a href="https://github.com/DevourLabs/MindFlow/issues">issue pubblica sul repository</a> oppure segnala in privato dalla scheda Security del repository stesso.</p>
 
   <h2>2. Cosa fa l'estensione, in breve</h2>
   <p>MindFlow osserva la conversazione o la pagina che <b>tu stai già guardando</b> nel tuo browser, la divide in capitoli semantici e produce «checkpoint» (riassunti comprimi) usando il motore linguistico <b>che scegli tu</b>: in locale (Ollama, LM Studio, llama.cpp, vLLM, Jan, KoboldCpp, GPT4All…) oppure, se lo configuri, un'API cloud (OpenAI, Anthropic) con la tua chiave.</p>
@@ -52,10 +52,11 @@
   <h2>4. Dati elaborati localmente (restano nel tuo browser)</h2>
   <ul>
     <li><b>Contenuto della conversazione o della pagina</b>: serve per costruire il grafo dei capitoli e i checkpoint. Viene mantenuto nello spazio di archiviazione locale dell'estensione (<code>chrome.storage.local</code>) e <b>non</b> lascia il dispositivo, tranne nel caso descritto al punto 5.</li>
-    <li><b>Impostazioni</b> (tipo di motore, URL dell'endpoint, modello): archiviate in <code>chrome.storage.local</code>.</li>
+    <li><b>Dataset personale (v1.3)</b>: solo dopo anteprima e conferma, salva domanda, risposta, eventuale riassunto, provider, data e identificativi deduplicati in <code>chrome.storage.local</code>. Non è cifrato e non viene inviato ai server DevourLabs. Puoi esportare JSONL e svuotare l’archivio; i file esportati restano a tua cura. Il filtro dei dati sensibili è euristico, non un sistema di anonimizzazione.</li>
+    <li><b>Impostazioni</b> (tipo di motore, URL dell'endpoint, modello, lingua): archiviate in <code>chrome.storage.local</code>.</li>
     <li><b>Chiave API, se ne configuri una</b>: archiviata <b>solo</b> in <code>chrome.storage.local</code> (archiviazione locale del profilo browser). Non è mai sincronizzata verso account Google, mai inclusa nel codice, mai inviata a chiunque tranne l'endpoint che scegli tu.</li>
   </ul>
-  <div class="box"><b>Come eliminare tutto:</b> rimuovi l'estensione dal browser. Ogni dato (sessioni, grafi, impostazioni, chiavi) viene cancellato con essa. Non esiste alcuna copia altrove.</div>
+  <div class="box"><b>Come eliminare tutto:</b> rimuovi l'estensione dal browser. I dati locali dell’estensione (sessioni, grafi, dataset, impostazioni, chiavi) vengono cancellati con essa. I file esportati manualmente non vengono cancellati e restano sotto il tuo controllo.</div>
 
   <h2>5. Il traffico di rete: solo verso l'endpoint che scegli tu</h2>
   <p>L'unica comunicazione di rete generata dall'estensione è la richiesta di completamento al motore che hai configurato tu nelle impostazioni:</p>
@@ -77,7 +78,7 @@
   </table>
 
   <h2>7. Trasparenza tecnica</h2>
-  <p>L'estensione è open source con <a href="https://github.com/chiacchiosalvatore-hub/MindFlow/blob/main/docs/AUDIT-SICUREZZA.md">audit statico documentato</a>: nessun codice remoto, nessun <code>eval</code>, nessuno script inline, validazione delle sorgenti dei messaggi interni. Nota di trasparenza: la cattura degli stream avviene nella pagina stessa (world «MAIN»), quindi gli script della pagina che stai visitando potrebbero tecnicamente leggere i messaggi interni che MindFlow scambia su quella pagina — si tratta del testo della conversazione che quella pagina ha già inviato e mostrato a te.</p>
+  <p>L'estensione è open source con <a href="https://github.com/DevourLabs/MindFlow/blob/main/docs/AUDIT-SICUREZZA.md">audit statico documentato</a>: nessun codice remoto, nessun <code>eval</code>, nessuno script inline, validazione delle sorgenti dei messaggi interni. Nota di trasparenza: la cattura degli stream avviene nella pagina stessa (world «MAIN»), quindi gli script della pagina che stai visitando potrebbero tecnicamente leggere i messaggi interni che MindFlow scambia su quella pagina — si tratta del testo della conversazione che quella pagina ha già inviato e mostrato a te.</p>
 
   <h2>8. Minori e titolari</h2>
   <p>L'estensione non è rivolta a minori di 14 anni e non raccoglie dati di alcun tipo da chiunque. Non essendoci raccolta, non vengono vendute o condivise informazioni con terze parti, in nessun caso.</p>

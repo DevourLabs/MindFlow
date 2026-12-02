@@ -696,6 +696,7 @@
       return;
     }
     var engine = collect().engine;
+    engine.outputLanguage = document.documentElement.lang === "en" ? "en" : "it";
     save();
     tryBtn.disabled = true;
     testRes.className = "test-result";

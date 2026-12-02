@@ -2,19 +2,19 @@
 
 > Estensione browser (Chrome / Firefox) per interagire con un **LLM locale** (compatibile Ollama) direttamente dalla pagina, senza servizi esterni, senza telemetria e senza chiavi nel codice.
 
-**Versione corrente: v1.2.2 — «La porta si corregge da sola»** — stato di allineamento al 2026-11-24, vedi [`mindflow-extension/CHECKPOINT.md`](mindflow-extension/CHECKPOINT.md).
+**Versione 1.3.0 — Personal AI Memory & Dataset** (2 dicembre 2026). Consulta [novità e installazione](docs/RELEASE-v1.3.0.md) e il [checkpoint](mindflow-extension/CHECKPOINT.md).
 
 **Vetrina online:** https://chiacchiosalvatore-hub.github.io/MindFlow/ (GitHub Pages, sorgente in [`docs/`](docs/)) · Licenza **MIT** · Audit di sicurezza: [`docs/AUDIT-SICUREZZA.md`](docs/AUDIT-SICUREZZA.md)
 
-**Fase 1 del lancio (25/11/2026): beta pubblica qui su GitHub** — scarica lo zip dalla sezione [Releases](https://github.com/chiacchiosalvatore-hub/MindFlow/releases) e segui la sezione «Installazione per utenti» qui sotto. Chrome Web Store arriva come Fase 2, dopo la validazione dei segnali.
+**Fase 1 del lancio (25/11/2026): beta pubblica qui su GitHub** — scarica lo zip dalla sezione [Releases](https://github.com/DevourLabs/MindFlow/releases) e segui la sezione «Installazione per utenti» qui sotto. Chrome Web Store arriva come Fase 2, dopo la validazione dei segnali.
 
 ## English summary (beta)
 
 **MindFlow** is an open-source (MIT) Chrome extension that turns long AI chats into a private, local knowledge graph: semantic chapters, compressed checkpoints, memory you can re-inject into new conversations. Everything runs on your machine — no servers, no telemetry; your API keys live only in your browser.
 
 - Works with the engine you already own: **Ollama, LM Studio, llama.cpp, vLLM** (local) or any cloud API with your own key. It attaches to ChatGPT, Claude, Gemini and Chat GLM pages, and the side panel doubles as a direct chat UI for your local model (endpoint autodetect + wrong-port auto-fix).
-- **Install (beta, no store):** download the zip from [Releases](https://github.com/chiacchiosalvatore-hub/MindFlow/releases) → unzip → `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the extracted folder → point MindFlow to your engine endpoint.
-- **Honest note:** the UI is currently **in Italian**; full English localization is the next roadmap item (v1.3). If that matters to you, star/watch the repo or open an issue — it genuinely helps prioritization.
+- **Install (beta, no store):** download the zip from [Releases](https://github.com/DevourLabs/MindFlow/releases) → unzip → `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the extracted folder → point MindFlow to your engine endpoint.
+- **New in v1.3:** persistent Save to dataset, JSONL export, improved long-chat collection, local incremental auto-update and Italian/English interface with language-aware new summaries and chapter titles. Some advanced diagnostics may still appear in Italian.
 - Docs: [Showcase](https://chiacchiosalvatore-hub.github.io/MindFlow/) · [Security audit](docs/AUDIT-SICUREZZA.md) · [Privacy policy](docs/privacy-policy.html) · [Roadmap](ROADMAP.md)
 
 ## Cos'è
@@ -61,7 +61,7 @@ La **web app companion Next.js** è sviluppata a parte (decisione tracciata in [
 
 Serve Chrome per desktop e un motore LLM che già possiedi: locale (Ollama, LM Studio, llama.cpp, vLLM…) oppure un'API cloud con la tua chiave. MindFlow non ha server: tutto gira nel tuo browser.
 
-1. Scarica lo zip dell'ultima [Release](https://github.com/chiacchiosalvatore-hub/MindFlow/releases) (es. `mindflow-extension-v1.2.2.zip`) ed estrailo in una cartella che non cancellerai.
+1. Scarica lo zip dell'ultima [Release](https://github.com/DevourLabs/MindFlow/releases) (es. `mindflow-extension-v1.3.0.zip`) ed estrailo in una cartella che non cancellerai.
 2. Apri `chrome://extensions` e attiva la **Modalità sviluppatore** (interruttore in alto a destra).
 3. Clicca **Carica estensione non pacchettizzata** e seleziona la cartella estratta.
 4. Apri le opzioni di MindFlow e indica l'endpoint del motore (il test di connessione corregge da solo le porte sbagliate) oppure l'API cloud con la tua chiave.

@@ -29,7 +29,7 @@ rm -f "$DOWNLOAD"/mindflow-extension-v*.zip
 TMP_ZIP="$(mktemp -u).zip"
 (cd "$SRC" && zip -q -r "$TMP_ZIP" \
   manifest.json background.js engine-client.js adapters.js content.js content.css net-capture.js \
-  panel.html panel.css panel.js popup.html popup.css popup.js \
+  panel.html panel.css panel.js dataset.js i18n.js popup.html popup.css popup.js \
   options.html options.css options.js \
   icons README.md INSTALLAZIONE.md)
 mv "$TMP_ZIP" "$DOWNLOAD/$ZIP_NAME"
