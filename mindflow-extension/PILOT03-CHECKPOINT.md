@@ -18,3 +18,7 @@
 6. CEO explicitly approves merge and any subsequent release or deploy separately.
 
 No public release. No training or provider API costs. Intended dataset use: personal reference only.
+
+
+## RC1 — 2026-12-02
+Candidate version 1.3.0, version_name 1.3.0-rc.1. Stable main unchanged. Added persistent SHA-256 checkpoint prefix anchors (no duplicate raw baseline); automatic updates can resume after reopening the panel if the prefix and active node still match. Manual update no longer re-collects when no new messages; refreshed baseline after manual multi-chapter update. Automatic summaries use direct local engine only, without service-worker fallback; changed sessions or changed captured prefix discard the result. Legacy graphs without anchors require a manual successful checkpoint before auto-update. Registry limit remains 400 messages; no incremental update at the cap. IT/EN preference shared across panel, options and popup, with main controls and common messages translated; long diagnostic texts and generated summaries remain incomplete. This is not a full localization claim. Initial remote branch: syntax 6/6, 28/28 pure-logic checks (18 scroll/eligibility and 10 dataset extraction/JSONL). Real Node suite and browser gates remain required; local clone unavailable in this environment (DNS failure). No training, no deployment, no merge.

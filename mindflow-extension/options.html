@@ -230,13 +230,8 @@
 
       <section class="card">
         <h2>Comportamento</h2>
-        <p class="hint">
-          Il pannello non si apre né costruisce nulla da solo: premi
-          <strong>«Costruisci il grafo»</strong> quando vuoi. Il pulsante raccoglie la
-          conversazione (scorrimento compreso), il motore la divide in capitoli semantici
-          e comprime ogni capitolo in un checkpoint. La pillola laterale mostra solo il
-          contatore dei messaggi letti.
-        </p>
+        <div class="row"><label for="mf-language">Lingua interfaccia</label><select id="mf-language"><option value="it">IT</option><option value="en">EN</option></select></div>
+        <p class="hint">Prima costruisci il grafo manualmente. Poi l’aggiornamento automatico può comprimere piccoli blocchi di nuovi messaggi, solo con un motore locale collegato. Puoi disattivarlo nel pannello.</p>
       </section>
 
       <footer class="foot">
@@ -246,5 +241,6 @@
 
     <script src="engine-client.js"></script>
     <script src="options.js"></script>
+    <script src="i18n.js"></script>
   </body>
 </html>

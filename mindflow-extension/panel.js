@@ -1738,7 +1738,7 @@
       return { role: m.role, text: m.text };
     });
 
-    if (!s.imported && (covered === 0 || tail.length < 2) && HAS_RUNTIME && window.parent && window.parent !== window) {
+    if (!s.imported && covered === 0 && HAS_RUNTIME && window.parent && window.parent !== window) {
       // Raccolta VERA al click, con il dialog aperto: il progresso dello
       // scorrimento è visibile e il resoconto arriva dentro il dialog.
       openImport();
@@ -1749,6 +1749,15 @@
       setStatus("Nessun nuovo messaggio da comprimere dopo l'ultimo checkpoint.", "error");
       return;
     }
+    if (!s.imported && covered > 0 && segSource.length >= 400) {
+      setStatus("Limite del registro raggiunto / Chat registry limit reached. Non aggiornare il grafo su una coda troncata.", "error");
+      return;
+    }
+    if (!s.imported && covered > 0 && s.mfPilotAnchor && s.mfPilotAnchor.node===active.id && !(await mfAnchorMatches(s, active, segSource))) {
+      setStatus("La cronologia non coincide con il checkpoint / Chat history does not match checkpoint. Nessuna modifica al grafo.", "error");
+      return;
+    }
+    if(busy||importRunning||collectPending||currentSession()!==s||s.activeNodeId!==(active&&active.id))return;
     var tailAssistants = 0;
     tail.forEach(function (m) {
       if (m.role === "assistant") tailAssistants++;
@@ -1759,6 +1768,7 @@
         suffix: " · coda della chat",
         showProgress: false,
       });
+      await mfRememberBaseline(s,segSource);
       return;
     }
 
@@ -1768,11 +1778,12 @@
     try {
       if (HAS_RUNTIME) {
         await refreshSettings();
-        if(automatic && (!mfLocalEngine()||!mfAutoOpen||!$("mf-auto").checked))return;
+        if(automatic && (!mfLocalEngine()||!mfAutoOpen||!$("mf-auto").checked||!MF||document.hidden||currentSession()!==s||JSON.stringify(messages)!==JSON.stringify(segSource)))return;
         phaseTickerStart(
           "Compressione via " + settings.engine.kind + (settings.engine.model ? " (" + settings.engine.model + ")" : "") + "…"
         );
-        var resp = await runSummarizeFlow(
+        // Automatic jobs never fall back to a differently configured cloud provider.
+        var resp = automatic ? {ok:true,data:await MF.summarize(enginePayload(),tail,active?active.title:"")} : await runSummarizeFlow(
           tail,
           active ? active.title : "",
           function () {
@@ -1806,6 +1817,8 @@
       elBtnCp.disabled = false;
     }
 
+    if(sessions[s.key]!==s||s.activeNodeId!==(active&&active.id))return;
+    if(automatic && (currentSession()!==s || JSON.stringify(messages.slice(0,segSource.length))!==JSON.stringify(segSource)))return;
     var id = "cp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
     s.nodes.push({
       id: id,
@@ -2616,8 +2629,25 @@ function mfAutoEligible(x){
   return t.reduce((n,m)=>n+(typeof m.text==='string'?m.text.length:0),0)<=12000;
 }
 
-  var mfAutoTimer=null, mfAutoSeen=null, mfAutoAttempt=null, mfAutoOpen=false, mfAutoInitialized=false, mfAutoBaseline=null;
-  function mfRememberBaseline(s,source){if(s&&info&&s.key===pageSessionKey())mfAutoBaseline={key:s.key,messages:source.slice()};}
+  var mfAutoTimer=null, mfAutoSeen=null, mfAutoAttempt=null, mfAutoOpen=false, mfAutoInitialized=false;
+  async function mfPrefixDigest(source,covered){
+    if(!globalThis.crypto||!crypto.subtle||typeof TextEncoder==="undefined"||covered<1||source.length<covered)return null;
+    try{var data=JSON.stringify(source.slice(0,covered).map(m=>[m.role,m.text]));
+      var hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(data));
+      return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+    }catch(e){return null;}
+  }
+  async function mfRememberBaseline(s,source){
+    if(!s||s.imported||sessions[s.key]!==s)return;
+    var a=s.nodes.find(n=>n.id===s.activeNodeId), node=a&&a.id, covered=a&&a.msgIndex;
+    var digest=await mfPrefixDigest(source,covered||0);
+    if(digest&&sessions[s.key]===s&&s.activeNodeId===node){s.mfPilotAnchor={node,covered,digest};saveSessions();}
+  }
+  async function mfAnchorMatches(s,a,source){
+    var anchor=s&&s.mfPilotAnchor;
+    if(!a||!anchor||anchor.node!==a.id||anchor.covered!==a.msgIndex)return false;
+    return (await mfPrefixDigest(source,anchor.covered))===anchor.digest;
+  }
   function mfLocalEngine(){
     try { var u=new URL(settings.engine.baseUrl); return ["ollama","openai-compat"].includes(settings.engine.kind) && ["localhost","127.0.0.1","[::1]"].includes(u.hostname) && ["http:","https:"].includes(u.protocol); } catch(e){return false;}
   }
@@ -2632,7 +2662,7 @@ function mfAutoEligible(x){
         if(!lock||!mfAutoOpen||mfAutoSeen!==snap)return;
         await refreshSettings();
         var s=currentSession(), a=s&&nodeById(s.activeNodeId), covered=a?a.msgIndex:0;
-        if(!s||!a||!mfAutoBaseline||mfAutoBaseline.key!==s.key||mfAutoBaseline.messages.length<covered||JSON.stringify(mfAutoBaseline.messages.slice(0,covered))!==JSON.stringify(messages.slice(0,covered))||!mfAutoEligible({enabled:$("mf-auto").checked,local:mfLocalEngine(),ready:!runtimeBroken&&elDot.classList.contains("mf-ok"),busy:busy||importRunning||collectPending,live:!s.imported&&!viewOverride&&["chatgpt","claude","gemini","glmchat"].includes(info.host),activeLeaf:!s.nodes.some(n=>n.parentId===a.id),count:messages.length,covered:covered,tail:messages.slice(covered)}))return;
+        if(!s||!a||!(await mfAnchorMatches(s,a,messages))||!mfAutoEligible({enabled:$("mf-auto").checked,local:mfLocalEngine(),ready:!runtimeBroken&&elDot.classList.contains("mf-ok"),busy:busy||importRunning||collectPending,live:!s.imported&&!viewOverride&&["chatgpt","claude","gemini","glmchat"].includes(info.host),activeLeaf:!s.nodes.some(n=>n.parentId===a.id),count:messages.length,covered:covered,tail:messages.slice(covered)}))return;
         if(mfAutoSeen!==snap||!mfAutoOpen)return;
         // Single small checkpoint; never map multiple chapters automatically.
         mfAutoAttempt=snap;
@@ -3010,6 +3040,7 @@ function mfAutoEligible(x){
     $("mf-auto").checked=stored["mf.pilot.auto"]!==false;mfAutoInitialized=true;
     settings = mergeSettings(stored["mf.settings"]);
     sessions = stored["mf.sessions"] && typeof stored["mf.sessions"] === "object" ? stored["mf.sessions"] : {};
+    mfAutoTick();
 
     if (!HAS_RUNTIME) {
       // Demo: conversazione fittizia.

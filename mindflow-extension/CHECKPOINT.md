@@ -404,3 +404,7 @@ senza toccare prompt, modello dati, storage, service worker, selettori.
 
 ## Candidate v1.3 — 1 December 2026 (PARTIAL)
 See [Pilot 03 checkpoint](PILOT03-CHECKPOINT.md). This branch contains the candidate source; the stable v1.2.2 remains unchanged on main. No merge or release authorized.
+
+
+### v1.3.0 RC1 — 2 December 2026
+Candidate source only; see [Pilot 03 checkpoint](PILOT03-CHECKPOINT.md). Keep v1.2.2 on main until complete regression and real-browser acceptance. No release yet.
