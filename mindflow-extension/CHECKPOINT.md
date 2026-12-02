@@ -412,3 +412,7 @@ Candidate source only; see [Pilot 03 checkpoint](PILOT03-CHECKPOINT.md). Keep v1
 
 ### v1.3.0 — 2 December 2026
 CEO validated the RC1 browser experience and authorized main integration and publication; language fixes, packaging, bilingual notes and privacy update added. See [Pilot 03 checkpoint](PILOT03-CHECKPOINT.md) for limitations and release gate. Release availability is verified separately from source integration.
+
+
+### Distribuzione pubblica v1.3.0 — 2 dicembre 2026
+Pacchetto Chrome diretto in docs/downloads/mindflow-extension-v1.3.0.zip, 24 file, 566038 byte, CRC32 verificati in fase di assemblaggio, manifest 1.3.0, sorgenti del commit b836df048b4ed95a9cad38d86d164693d76c8645. Vetrina e README puntano alla versione corrente; storico precedente preservato. GitHub Release/tag e deploy Pages da verificare separatamente. Nessuna dichiarazione di regressione completa o validazione del nuovo riassunto EN sul modello reale.

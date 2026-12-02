@@ -12,7 +12,7 @@ MindFlow is an independent, local-first browser extension for turning AI convers
 
 ### Install / update (Chrome)
 
-Download the Chrome ZIP from [GitHub Releases](https://github.com/DevourLabs/MindFlow/releases), extract it, open `chrome://extensions`, enable Developer mode, select Load unpacked and select the folder containing manifest.json. To retain the same extension identity, back up your dataset first, then update the existing unpacked folder and reload. No Chrome Web Store release is implied.
+Download the [Chrome v1.3.0 ZIP](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip), extract it, open `chrome://extensions`, enable Developer mode, select Load unpacked and select the folder containing manifest.json. To retain the same extension identity, back up your dataset first, then update the existing unpacked folder and reload. No Chrome Web Store release is implied.
 
 ## Italiano
 
@@ -24,6 +24,6 @@ MindFlow 1.3.0 aggiunge un archivio personale indipendente dalle singole AI.
 - **IT/EN:** interfaccia selezionabile e richiesta al modello di generare nuovi riassunti, decisioni e titoli nella lingua scelta. I checkpoint precedenti non cambiano; alcune diagnostiche restano in italiano.
 - **Privacy:** archivio locale non cifrato, salvataggio esplicito, niente telemetria o sincronizzazione automatica. Il filtro dei dati sensibili non garantisce anonimizzazione.
 
-Installazione: scarica lo ZIP Chrome dalle [Release](https://github.com/DevourLabs/MindFlow/releases), estrailo e carica la cartella contenente manifest.json tramite `chrome://extensions` in modalità sviluppatore.
+Installazione: scarica lo [ZIP Chrome v1.3.0](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip), estrailo e carica la cartella contenente manifest.json tramite `chrome://extensions` in modalità sviluppatore.
 
 MIT · DevourLabs · 2 December 2026.

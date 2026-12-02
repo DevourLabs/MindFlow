@@ -26,3 +26,7 @@ Candidate version 1.3.0, version_name 1.3.0-rc.1. Stable main unchanged. Added p
 
 ## v1.3.0 — 2026-12-02 — CEO acceptance and release authorization
 CEO reports RC1 works much better and approves main and publication, with the remaining language problem noted. New output-language instructions wired through direct summarize, planner, options test, and service-worker fallback; existing summaries are unchanged. Expanded progress/status translations, fixed Chrome packaging to include dataset.js and i18n.js, updated bilingual release notes/site and local dataset privacy disclosures. The language changes still need real-model acceptance; not all diagnostic strings are translated. No claim that all legacy tests passed. Release workflow is scoped to v1.3.0 only and gates publication on syntax, dedicated tests and archive integrity. No actual user dataset is versioned. No paid services authorized.
+
+
+### Distribuzione ZIP diretta — 2 dicembre 2026
+Archivio Chrome 1.3.0 costruito dai 24 file di distribuzione del commit b836df048b4ed95a9cad38d86d164693d76c8645, 566038 byte, CRC32 verificati durante l'assemblaggio, blob Git 754fd4231da706e801738de66b431c1ad27b1911. Pubblicazione tramite docs/downloads/ e link diretto README; il workflow Release resta separato. La release 1.2.2 rimane nello storico, non più in evidenza. Deploy Pages e tag v1.3.0 non ancora confermati.

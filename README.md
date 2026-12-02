@@ -2,18 +2,20 @@
 
 > Estensione browser (Chrome / Firefox) per interagire con un **LLM locale** (compatibile Ollama) direttamente dalla pagina, senza servizi esterni, senza telemetria e senza chiavi nel codice.
 
-**Versione 1.3.0 — Personal AI Memory & Dataset** (2 dicembre 2026). Consulta [novità e installazione](docs/RELEASE-v1.3.0.md) e il [checkpoint](mindflow-extension/CHECKPOINT.md).
+**Versione corrente / Current version: 1.3.0 — Personal AI Memory & Dataset** (2 December 2026).
+
+**[⬇ Download MindFlow 1.3.0 for Chrome — ZIP](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip)** · [What's new / Novità](docs/RELEASE-v1.3.0.md) · [Checkpoint](mindflow-extension/CHECKPOINT.md)
 
 **Vetrina online:** https://chiacchiosalvatore-hub.github.io/MindFlow/ (GitHub Pages, sorgente in [`docs/`](docs/)) · Licenza **MIT** · Audit di sicurezza: [`docs/AUDIT-SICUREZZA.md`](docs/AUDIT-SICUREZZA.md)
 
-**Fase 1 del lancio (25/11/2026): beta pubblica qui su GitHub** — scarica lo zip dalla sezione [Releases](https://github.com/DevourLabs/MindFlow/releases) e segui la sezione «Installazione per utenti» qui sotto. Chrome Web Store arriva come Fase 2, dopo la validazione dei segnali.
+**Beta pubblica 1.3.0:** scarica lo [ZIP Chrome](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip) e segui la guida qui sotto. Le release precedenti rimangono nello storico GitHub. Chrome Web Store arriva come Fase 2, dopo la validazione dei segnali.
 
 ## English summary (beta)
 
 **MindFlow** is an open-source (MIT) Chrome extension that turns long AI chats into a private, local knowledge graph: semantic chapters, compressed checkpoints, memory you can re-inject into new conversations. Everything runs on your machine — no servers, no telemetry; your API keys live only in your browser.
 
 - Works with the engine you already own: **Ollama, LM Studio, llama.cpp, vLLM** (local) or any cloud API with your own key. It attaches to ChatGPT, Claude, Gemini and Chat GLM pages, and the side panel doubles as a direct chat UI for your local model (endpoint autodetect + wrong-port auto-fix).
-- **Install (beta, no store):** download the zip from [Releases](https://github.com/DevourLabs/MindFlow/releases) → unzip → `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the extracted folder → point MindFlow to your engine endpoint.
+- **Install (beta, no store):** download the [v1.3.0 Chrome ZIP](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip) → unzip → `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the extracted folder → point MindFlow to your engine endpoint.
 - **New in v1.3:** persistent Save to dataset, JSONL export, improved long-chat collection, local incremental auto-update and Italian/English interface with language-aware new summaries and chapter titles. Some advanced diagnostics may still appear in Italian.
 - Docs: [Showcase](https://chiacchiosalvatore-hub.github.io/MindFlow/) · [Security audit](docs/AUDIT-SICUREZZA.md) · [Privacy policy](docs/privacy-policy.html) · [Roadmap](ROADMAP.md)
 
@@ -32,7 +34,7 @@ Tutto gira in locale: le chiavi API restano solo in `chrome.storage` del browser
 ## Struttura del repository
 
 ```
-mindflow-extension/          # sorgente dell'estensione (v1.2.2, pronta da caricare "unpacked")
+mindflow-extension/          # sorgente dell'estensione (v1.3.0, pronta da caricare "unpacked")
   manifest.json              # manifest MV3
   background.js              # service worker, routing e diagnostica
   engine-client.js           # client verso l'LLM locale (autodetect + autofix porta)
@@ -45,7 +47,7 @@ mindflow-extension/          # sorgente dell'estensione (v1.2.2, pronta da caric
   icons/                     # icone PNG incluse (rigenerabili con lo script)
   README.md                  # guida dell'estensione
   INSTALLAZIONE.md           # installazione passo-passo
-  CHECKPOINT.md              # stato progetto v1.2.2
+  CHECKPOINT.md              # stato progetto v1.3.0
 scripts/                     # test automatici + utility build/QA (percorsi relativi, portabili)
   test-*.js                  # suite di test (engine, adapter, porta, rete, ...)
   build-extension.sh         # build/packaging (zip Chrome + variante Firefox)
@@ -61,7 +63,7 @@ La **web app companion Next.js** è sviluppata a parte (decisione tracciata in [
 
 Serve Chrome per desktop e un motore LLM che già possiedi: locale (Ollama, LM Studio, llama.cpp, vLLM…) oppure un'API cloud con la tua chiave. MindFlow non ha server: tutto gira nel tuo browser.
 
-1. Scarica lo zip dell'ultima [Release](https://github.com/DevourLabs/MindFlow/releases) (es. `mindflow-extension-v1.3.0.zip`) ed estrailo in una cartella che non cancellerai.
+1. Scarica lo [ZIP Chrome v1.3.0](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip) (`mindflow-extension-v1.3.0.zip`) ed estrailo in una cartella che non cancellerai.
 2. Apri `chrome://extensions` e attiva la **Modalità sviluppatore** (interruttore in alto a destra).
 3. Clicca **Carica estensione non pacchettizzata** e seleziona la cartella estratta.
 4. Apri le opzioni di MindFlow e indica l'endpoint del motore (il test di connessione corregge da solo le porte sbagliate) oppure l'API cloud con la tua chiave.
@@ -93,11 +95,11 @@ node scripts/test-panel-boot.js       # boot del pannello
 # ... e gli altri test-*.js in scripts/
 ```
 
-Stato allineamento v1.2.2: **tutti verdi** (vedi CHECKPOINT.md).
+I risultati precedenti si riferiscono alla v1.2.2. Per la v1.3.0 consulta il [checkpoint](mindflow-extension/PILOT03-CHECKPOINT.md) e i test dedicati; la regressione completa resta da verificare.
 
 ## Privacy e sicurezza
 
-- **Nessuna telemetria**: nessun dato lascia il browser.
+- **Nessuna telemetria DevourLabs**: i dataset restano nel browser salvo esportazione esplicita; le richieste al motore cloud sono inviate solo se l'utente lo configura.
 - **Nessun segreto nel codice**: audit statico completo e documentato in [`docs/AUDIT-SICUREZZA.md`](docs/AUDIT-SICUREZZA.md); le chiavi API, se l'utente le configura, vivono solo nel `chrome.storage` **locale**.
 - **Permessi minimi** richiesti dal manifest, con giustificazioni pronte per la revisione in [`PUBBLICAZIONE.md`](PUBBLICAZIONE.md).
 - **Informativa privacy** pubblica: [`docs/privacy-policy.html`](docs/privacy-policy.html).
