@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible MindFlow problem using synthetic data.
+labels: []
+body:
+  - type: input
+    attributes:
+      label: MindFlow version, browser, OS
+      placeholder: 1.3.0 / Chrome / macOS
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps, expected and observed behavior
+      description: Use synthetic examples only. Never include credentials, private chats, or confidential documents.
+    validations:
+      required: true

@@ -10,6 +10,12 @@
 
 **Beta pubblica 1.3.0:** scarica lo [ZIP Chrome](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip) e segui la guida qui sotto. Le release precedenti rimangono nello storico GitHub. Chrome Web Store arriva come Fase 2, dopo la validazione dei segnali.
 
+## Explore MindFlow
+
+![MindFlow knowledge graph — actual extension screenshot](docs/anteprima-grafo-costruito.png)
+
+**Help shape MindFlow:** [report a bug or share feedback](https://github.com/DevourLabs/MindFlow/issues/new/choose), read the [contribution guide](CONTRIBUTING.md), or explore the [community demo source](huggingface-demo/README.md). The demo uses synthetic examples and does not run inference.
+
 ## English summary (beta)
 
 **MindFlow** is an open-source (MIT) Chrome extension that turns long AI chats into a private, local knowledge graph: semantic chapters, compressed checkpoints, memory you can re-inject into new conversations. Everything runs on your machine — no servers, no telemetry; your API keys live only in your browser.

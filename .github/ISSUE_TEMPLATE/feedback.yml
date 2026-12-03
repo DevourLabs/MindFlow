@@ -1,0 +1,13 @@
+name: Community feedback
+description: Share a use case, improvement or documentation suggestion.
+body:
+  - type: textarea
+    attributes:
+      label: Use case or suggestion
+      description: Explain what would help and why. Please avoid personal data or confidential conversations.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Example (optional)
+      description: Use synthetic data only.
