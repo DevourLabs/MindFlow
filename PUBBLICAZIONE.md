@@ -62,7 +62,7 @@ Google chiede a OGNI sviluppatore CWS di dichiararsi «trader» o «non-trader»
    una reale in `docs/index.html`); per lo store servono al formato 1280x800.
 3. **Privacy policy con URL pubblico** — ✅ **FATTA (24/11/2026)**:
    sorgente `docs/privacy-policy.html` nel repository; URL pubblico
-   `https://chiacchiosalvatore-hub.github.io/MindFlow/privacy-policy.html`
+   `https://devourlabs.github.io/MindFlow/privacy-policy.html`
    (attiva GitHub Pages: Settings → Pages → Deploy from a branch → `main` → `/docs`).
 4. **Testi store IT+EN**: nome breve; descrizione breve di 132 caratteri;
    descrizione estesa con la frase di posizionamento («La memoria delle tue

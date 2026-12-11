@@ -49,9 +49,9 @@ commit è ormai privata.
 4. Attendi 1-3 minuti: nel tab **Actions** compare il workflow
    «pages build and deployment» che passa da «In progress» a verde
 5. Verifica:
-   - `https://chiacchiosalvatore-hub.github.io/MindFlow/` → vetrina completa,
+   - `https://devourlabs.github.io/MindFlow/` → vetrina completa,
      con lo screenshot del grafo visibile
-   - `https://chiacchiosalvatore-hub.github.io/MindFlow/privacy-policy.html` →
+   - `https://devourlabs.github.io/MindFlow/privacy-policy.html` →
      informativa privacy (esattamente l'URL che la scheda CWS richiederà in Fase 2)
    - Se qualcosa non appare: **Ctrl+F5** (cache del browser); il primo deploy
      richiede qualche minuto

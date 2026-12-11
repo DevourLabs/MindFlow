@@ -6,7 +6,7 @@
 
 **[⬇ Download MindFlow 1.3.0 for Chrome — ZIP](https://github.com/DevourLabs/MindFlow/releases/download/v1.3.0/mindflow-extension-v1.3.0.zip)** · [What's new / Novità](docs/RELEASE-v1.3.0.md) · [Checkpoint](mindflow-extension/CHECKPOINT.md)
 
-**Vetrina online:** https://chiacchiosalvatore-hub.github.io/MindFlow/ (GitHub Pages, sorgente in [`docs/`](docs/)) · Licenza **MIT** · Audit di sicurezza: [`docs/AUDIT-SICUREZZA.md`](docs/AUDIT-SICUREZZA.md)
+**Vetrina online:** https://devourlabs.github.io/MindFlow/ (GitHub Pages, sorgente in [`docs/`](docs/)) · Licenza **MIT** · Audit di sicurezza: [`docs/AUDIT-SICUREZZA.md`](docs/AUDIT-SICUREZZA.md)
 
 **Beta pubblica 1.3.0:** scarica lo [ZIP Chrome](https://github.com/DevourLabs/MindFlow/releases/download/v1.3.0/mindflow-extension-v1.3.0.zip) e segui la guida qui sotto. Le release precedenti rimangono nello storico GitHub. Chrome Web Store arriva come Fase 2, dopo la validazione dei segnali.
 
@@ -23,7 +23,7 @@
 - Works with the engine you already own: **Ollama, LM Studio, llama.cpp, vLLM** (local) or any cloud API with your own key. It attaches to ChatGPT, Claude, Gemini and Chat GLM pages, and the side panel doubles as a direct chat UI for your local model (endpoint autodetect + wrong-port auto-fix).
 - **Install (beta, no store):** download the [v1.3.0 Chrome ZIP](https://github.com/DevourLabs/MindFlow/releases/download/v1.3.0/mindflow-extension-v1.3.0.zip) → unzip → `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the extracted folder → point MindFlow to your engine endpoint.
 - **New in v1.3:** persistent Save to dataset, JSONL export, improved long-chat collection, local incremental auto-update and Italian/English interface with language-aware new summaries and chapter titles. Some advanced diagnostics may still appear in Italian.
-- Docs: [Showcase](https://chiacchiosalvatore-hub.github.io/MindFlow/) · [Security audit](docs/AUDIT-SICUREZZA.md) · [Privacy policy](docs/privacy-policy.html) · [Roadmap](ROADMAP.md)
+- Docs: [Showcase](https://devourlabs.github.io/MindFlow/) · [Security audit](docs/AUDIT-SICUREZZA.md) · [Privacy policy](docs/privacy-policy.html) · [Roadmap](ROADMAP.md)
 
 ## Cos'è
 

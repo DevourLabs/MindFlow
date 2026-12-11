@@ -19,7 +19,7 @@ launch su GitHub (§ 1-bis), poi l'invio a CWS una volta validato l'interesse.
 - [x] `scripts/build-extension.sh` reso portabile (24/11/2026, audit): percorsi relativi, zip Chrome e Firefox generati senza adattamenti
 - [ ] Account sviluppatore Chrome Web Store: quota una tantum di 5 USD + dichiarazione trader/non-trader (DSA UE: chi vende è «trader» ed esibisce in scheda nome, telefono SMS-verificato e indirizzo; lancio gratuito senza monetizzazione → «non-trader» dichiarabile)
 - [ ] Materiali per lo store: descrizioni (breve 132 caratteri + estesa), 1-5 screenshot 1280x800, GIF demo 45-60 s (script `scripts/shot-*`; una schermata reale è già incorporata nella vetrina `docs/index.html`)
-- [x] Informativa privacy pronta: `docs/privacy-policy.html` — pubblica su GitHub Pages (URL: `https://chiacchiosalvatore-hub.github.io/MindFlow/privacy-policy.html` appena attivate Pages)
+- [x] Informativa privacy pronta: `docs/privacy-policy.html` — pubblica su GitHub Pages (URL: `https://devourlabs.github.io/MindFlow/privacy-policy.html` appena attivate Pages)
 - [x] Giustificazione dei permessi per la revisione — tabella in [PUBBLICAZIONE.md](PUBBLICAZIONE.md) §5, audit documentato in [docs/AUDIT-SICUREZZA.md](docs/AUDIT-SICUREZZA.md)
 - [ ] Inviare e completare la revisione CWS (durata variabile, indicativamente da pochi giorni in su)
 
