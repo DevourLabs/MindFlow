@@ -4,11 +4,11 @@
 
 **Versione corrente / Current version: 1.3.0 — Personal AI Memory & Dataset** (2 December 2026).
 
-**[⬇ Download MindFlow 1.3.0 for Chrome — ZIP](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip)** · [What's new / Novità](docs/RELEASE-v1.3.0.md) · [Checkpoint](mindflow-extension/CHECKPOINT.md)
+**[⬇ Download MindFlow 1.3.0 for Chrome — ZIP](https://github.com/DevourLabs/MindFlow/releases/download/v1.3.0/mindflow-extension-v1.3.0.zip)** · [What's new / Novità](docs/RELEASE-v1.3.0.md) · [Checkpoint](mindflow-extension/CHECKPOINT.md)
 
 **Vetrina online:** https://chiacchiosalvatore-hub.github.io/MindFlow/ (GitHub Pages, sorgente in [`docs/`](docs/)) · Licenza **MIT** · Audit di sicurezza: [`docs/AUDIT-SICUREZZA.md`](docs/AUDIT-SICUREZZA.md)
 
-**Beta pubblica 1.3.0:** scarica lo [ZIP Chrome](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip) e segui la guida qui sotto. Le release precedenti rimangono nello storico GitHub. Chrome Web Store arriva come Fase 2, dopo la validazione dei segnali.
+**Beta pubblica 1.3.0:** scarica lo [ZIP Chrome](https://github.com/DevourLabs/MindFlow/releases/download/v1.3.0/mindflow-extension-v1.3.0.zip) e segui la guida qui sotto. Le release precedenti rimangono nello storico GitHub. Chrome Web Store arriva come Fase 2, dopo la validazione dei segnali.
 
 ## Explore MindFlow
 
@@ -21,7 +21,7 @@
 **MindFlow** is an open-source (MIT) Chrome extension that turns long AI chats into a private, local knowledge graph: semantic chapters, compressed checkpoints, memory you can re-inject into new conversations. Everything runs on your machine — no servers, no telemetry; your API keys live only in your browser.
 
 - Works with the engine you already own: **Ollama, LM Studio, llama.cpp, vLLM** (local) or any cloud API with your own key. It attaches to ChatGPT, Claude, Gemini and Chat GLM pages, and the side panel doubles as a direct chat UI for your local model (endpoint autodetect + wrong-port auto-fix).
-- **Install (beta, no store):** download the [v1.3.0 Chrome ZIP](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip) → unzip → `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the extracted folder → point MindFlow to your engine endpoint.
+- **Install (beta, no store):** download the [v1.3.0 Chrome ZIP](https://github.com/DevourLabs/MindFlow/releases/download/v1.3.0/mindflow-extension-v1.3.0.zip) → unzip → `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the extracted folder → point MindFlow to your engine endpoint.
 - **New in v1.3:** persistent Save to dataset, JSONL export, improved long-chat collection, local incremental auto-update and Italian/English interface with language-aware new summaries and chapter titles. Some advanced diagnostics may still appear in Italian.
 - Docs: [Showcase](https://chiacchiosalvatore-hub.github.io/MindFlow/) · [Security audit](docs/AUDIT-SICUREZZA.md) · [Privacy policy](docs/privacy-policy.html) · [Roadmap](ROADMAP.md)
 
@@ -69,7 +69,7 @@ La **web app companion Next.js** è sviluppata a parte (decisione tracciata in [
 
 Serve Chrome per desktop e un motore LLM che già possiedi: locale (Ollama, LM Studio, llama.cpp, vLLM…) oppure un'API cloud con la tua chiave. MindFlow non ha server: tutto gira nel tuo browser.
 
-1. Scarica lo [ZIP Chrome v1.3.0](https://github.com/DevourLabs/MindFlow/raw/refs/heads/main/docs/downloads/mindflow-extension-v1.3.0.zip) (`mindflow-extension-v1.3.0.zip`) ed estrailo in una cartella che non cancellerai.
+1. Scarica lo [ZIP Chrome v1.3.0](https://github.com/DevourLabs/MindFlow/releases/download/v1.3.0/mindflow-extension-v1.3.0.zip) (`mindflow-extension-v1.3.0.zip`) ed estrailo in una cartella che non cancellerai.
 2. Apri `chrome://extensions` e attiva la **Modalità sviluppatore** (interruttore in alto a destra).
 3. Clicca **Carica estensione non pacchettizzata** e seleziona la cartella estratta.
 4. Apri le opzioni di MindFlow e indica l'endpoint del motore (il test di connessione corregge da solo le porte sbagliate) oppure l'API cloud con la tua chiave.
